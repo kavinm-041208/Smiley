@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smiley Face Drawing</title>
+    <style>
+        body {
+            background-color: #e6f7ff;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 30px 15px;
+        }
+        h1 { color: #ff6600; }
+        canvas {
+            background-color: white;
+            border: 3px solid black;
+            border-radius: 10px;
+            max-width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <h1>Smiley Face Using HTML5 Canvas</h1>
+    <canvas id="myCanvas" width="400" height="400">
+        Your browser does not support HTML5 Canvas.
+    </canvas>
+
+    <script>
+        const canvas = document.getElementById("myCanvas");
+        const ctx = canvas.getContext("2d");
+
+        // Draw the yellow face
+        ctx.beginPath();
+        ctx.arc(200, 200, 120, 0, 2 * Math.PI);
+        ctx.fillStyle = "yellow";
+        ctx.fill();
+        ctx.strokeStyle = "black";
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        // Draw the eyes
+        ctx.beginPath();
+        ctx.arc(160, 160, 12, 0, 2 * Math.PI);
+        ctx.arc(240, 160, 12, 0, 2 * Math.PI);
+        ctx.fillStyle = "black";
+        ctx.fill();
+
+        // Draw the nose
+        ctx.beginPath();
+        ctx.arc(200, 200, 8, 0, 2 * Math.PI);
+        ctx.fillStyle = "orange";
+        ctx.fill();
+
+        // Draw the smiling mouth
+        ctx.beginPath();
+        ctx.arc(200, 200, 70, 0.2 * Math.PI, 0.8 * Math.PI);
+        ctx.strokeStyle = "red";
+        ctx.lineWidth = 6;
+        ctx.stroke();
+    </script>
+</body>
+</html>
